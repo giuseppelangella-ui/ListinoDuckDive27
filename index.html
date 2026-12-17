@@ -35,8 +35,9 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 /* hero */
 .hero{background:var(--purple);color:var(--white);padding:28px 0 40px;border-bottom:2px solid var(--ink)}
 .logo{width:120px;height:auto;display:block}
-.foot{display:flex;align-items:center;gap:24px}.heritage{width:120px;height:auto;flex:none}
-@media (max-width:560px){.foot{flex-direction:column;align-items:flex-start;gap:16px}.heritage{width:100px}.logo{width:96px}}
+.foot{display:grid;grid-template-columns:120px 1.4fr 1.2fr 1fr;gap:40px;align-items:start}.heritage{width:120px;height:auto}
+@media (max-width:860px){.foot{grid-template-columns:1fr 1fr;gap:28px 24px}.fbrand{grid-column:2}.heritage{width:100px}}
+@media (max-width:560px){.foot{grid-template-columns:1fr}.fbrand{grid-column:auto}.heritage{width:90px}.logo{width:96px}}
 .hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .ghost{color:var(--white);font:14px var(--mono);text-decoration:none;border:2px solid var(--white);border-radius:999px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .ghost:hover{background:var(--white);color:var(--purple)}
@@ -137,7 +138,12 @@ section{scroll-margin-top:64px}
 .bcard .line.in{color:var(--sun)}
 .hint{font-size:12px;color:var(--purple-press);margin:0}
 .fine{margin:44px 0 0;font-size:12px;color:var(--mute);border-top:2px solid var(--ink);padding-top:16px}
-footer{background:var(--ink);color:var(--cream);padding:26px 0;font-size:13px;margin-top:36px}
+footer{background:var(--ink);color:var(--cream);padding:44px 0 24px;font-size:13px;margin-top:48px;line-height:1.5}
+.fcol h4{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a39b94;margin:4px 0 12px}
+.fcol a,.fcol span,.fcol b{display:block;margin-bottom:6px;overflow-wrap:anywhere}
+.fcol b{font-weight:700;color:var(--white)}
+.fbrand .foot-tag{margin-bottom:12px}.fbrand p{margin:0;color:#d9d0c7;max-width:300px}
+.fbase{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:36px;padding-top:18px;border-top:1px solid #4a4744;font-size:11px;color:#a39b94}
 footer a{color:var(--sun)}
 .foot-tag{font-family:var(--script);font-size:28px;color:var(--sun);display:block;margin-bottom:8px;line-height:1}
 /* cart bar */
@@ -200,6 +206,19 @@ form input:focus-visible,form textarea:focus-visible,button:focus-visible,a:focu
 .pdfbtn:hover{background:var(--ink);color:var(--cream)}
 .small{font-size:12px;color:var(--mute);grid-column:1/-1;margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero-art{display:none}
+@media (min-width:1000px){
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative}
+.hero h1{max-width:600px}
+.hero .lead,.steps,.perks{max-width:calc(100% - 430px)}
+.hero-art{display:block;position:absolute;right:20px;bottom:-40px;height:330px;transform:scale(.8);transform-origin:right bottom}
+.hero-art::before{content:"";position:absolute;left:-60px;right:-60px;bottom:-130px;height:230px;border-radius:50%;background:var(--surf);border:2px solid var(--ink)}
+.hero-art img{position:absolute;bottom:22px;width:auto;filter:drop-shadow(0 12px 12px rgba(40,40,40,.35));transition:transform .3s ease-out}
+.hero-art img:hover{transform:translateY(-6px)}
+}
+@media (min-width:1200px){.hero .lead,.steps,.perks{max-width:calc(100% - 520px)}.hero-art{transform:none}}
+
 .tiers b i{font-style:normal}
 .filt{margin:28px 0 0;padding:14px 16px;background:var(--white);border:2px solid var(--ink);border-radius:14px;box-shadow:var(--hard)}
 .filt h2{margin:0 0 10px;font-family:var(--display);text-transform:uppercase;font-size:22px;line-height:1}
@@ -229,7 +248,7 @@ form input:focus-visible,form textarea:focus-visible,button:focus-visible,a:focu
 .tot.disc{color:var(--ok)}
 .pay p.paynote{font-size:11px;color:var(--mute);margin:8px 0 0;text-transform:none}
 .badge{white-space:nowrap}
-.company{display:block;margin-top:8px;font-size:12px;color:#d9d0c7}
+
 @media (max-width:560px){
 .card .serve,.card .prenote{display:none}
 .tiers{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
@@ -263,11 +282,18 @@ form input:focus-visible,form textarea:focus-visible,button:focus-visible,a:focu
 <p class="lead">Scegli prodotti e quantità, poi invia l'ordine su WhatsApp con un tocco. Il prezzo scende da solo man mano che aumenti le quantità.</p>
 <ol class="steps"><li><b>1</b><span>Aggiungi prodotti o un bundle</span></li><li><b>2</b><span>Controlla il riepilogo</span></li><li><b>3</b><span>Invia: l'ordine arriva a <span class="agn">Giuseppe</span> su WhatsApp</span></li></ol>
 <ul class="perks"><li>Paghi in anticipo? −2% su tutto</li><li>Carta · Bonifico · Assegno · Contanti</li><li>Più ordini, meno paghi</li></ul>
+<div class="hero-art" aria-hidden="true" style="width:487px"><img src="img/p_bitter.webp" alt="" style="left:0px;height:219px;z-index:1" width="88" height="219"><img src="img/p_pils.webp" alt="" style="left:66px;height:148px;z-index:3" width="57" height="148"><img src="img/p_nazare.webp" alt="" style="left:101px;height:232px;z-index:2" width="93" height="232"><img src="img/p_gin.webp" alt="" style="left:173px;height:258px;z-index:4" width="104" height="258"><img src="img/p_apa.webp" alt="" style="left:254px;height:157px;z-index:5" width="61" height="157"><img src="img/p_amaro.webp" alt="" style="left:293px;height:232px;z-index:2" width="93" height="232"><img src="img/p_stout.webp" alt="" style="left:364px;height:148px;z-index:3" width="57" height="148"><img src="img/p_whisky.webp" alt="" style="left:399px;height:219px;z-index:1" width="88" height="219"></div>
 </div></header>
 <nav class="jump" aria-label="Sezioni"><div class="wrap" id="nav"></div></nav>
 <main class="wrap" id="main"></main>
 <div class="wrap"><p class="fine">Prezzi Listino 2027 in euro, IVA esclusa (22%), per bottiglia, lattina o fusto. Lo sconto quantità si applica a ogni prodotto in base alla quantità ordinata. Le lattine si ordinano a cartoni da 24, il Line Gin da 6 bottiglie. Il totale è indicativo: <span class="agn">Giuseppe</span> conferma prezzi, disponibilità e consegna quando riceve l'ordine. Pagamenti accettati: carta, bonifico, assegno e contanti (nei limiti di legge). Con il pagamento anticipato hai uno sconto del 2% sul totale merce, bundle compresi. Le birre Duck Dive sono senza glutine. Bevi responsabilmente.</p></div>
-<footer><div class="wrap foot"><img class="heritage" src="img/logo-heritage.svg" alt="Duck Dive, Italian craft boozes, 2019, Taste the Wave" width="120" height="120"><div><span class="foot-tag">Taste the Wave.</span><span id="agc">Giuseppe Langella · Big Wave · <a href="tel:+393472943836">+39 347 294 3836</a> · <a href="mailto:giuseppe.langella@duckdivegin.com">giuseppe.langella@duckdivegin.com</a></span><br><a href="https://www.duckdive.surf/">duckdive.surf</a> · <a href="https://www.instagram.com/duckdive___/">@duckdive___</a><span class="company">Duck Dive Alcoholics S.r.l. · Via Orrigoni 15, 21100 Varese (VA) · P.IVA 03728210125</span></div></div></footer>
+<footer><div class="wrap foot">
+<img class="heritage" src="img/logo-heritage.svg" alt="Duck Dive, Italian craft boozes, 2019, Taste the Wave" width="120" height="120">
+<div class="fcol fbrand"><span class="foot-tag">Taste the Wave.</span><p>Italian Craft Boozes dal 2019. Gin, birre senza glutine, amari e cocktail alla spina.</p></div>
+<div class="fcol"><h4>Il tuo referente</h4><div id="agc"><b>Giuseppe Langella</b><span>Big Wave</span><a href="tel:+393472943836">+39 347 294 3836</a><a href="mailto:giuseppe.langella@duckdivegin.com">giuseppe.langella@duckdivegin.com</a></div></div>
+<div class="fcol"><h4>Seguici</h4><a href="https://www.duckdive.surf/">duckdive.surf</a><a href="https://www.instagram.com/duckdive___/">Instagram @duckdive___</a></div>
+</div>
+<div class="wrap fbase"><span>Duck Dive Alcoholics S.r.l.</span><span>Via Orrigoni 15, 21100 Varese (VA)</span><span>P.IVA 03728210125</span><span>Bevi responsabilmente</span></div></footer>
 
 <div class="bar" id="bar" aria-live="polite"><div class="wrap">
 <div class="sum"><b id="bcount">0 prodotti</b><span class="btot" id="btot"></span><span class="who-l" id="whol"></span></div>
@@ -325,7 +351,7 @@ var AG={
 var A=AG.giuseppe;try{var r=(new URLSearchParams(location.search).get('ref')||'').toLowerCase();if(AG[r])A=AG[r]}catch(x){}
 var PHONE=A.phone;
 document.querySelectorAll('.agn').forEach(function(e){e.textContent=A.first});document.querySelectorAll('.agt').forEach(function(e){e.textContent=A.tel});
-(function(){var c=document.getElementById('agc');c.textContent=A.full+' · '+A.role+' · ';var a=document.createElement('a');a.href='tel:+'+A.phone;a.textContent=A.tel;c.appendChild(a);c.appendChild(document.createTextNode(' · '));var m=document.createElement('a');m.href='mailto:'+A.mail;m.textContent=A.mail;c.appendChild(m)})();
+(function(){var c=document.getElementById('agc');c.textContent='';function el(t,x,hr){var e=document.createElement(t);e.textContent=x;if(hr)e.href=hr;c.appendChild(e)}el('b',A.full);el('span',A.role);el('a',A.tel,'tel:+'+A.phone);el('a',A.mail,'mailto:'+A.mail)})();
 var cart={}; // id -> qty
 var byId={};
 D.products.forEach(function(p){byId[p.id]=p});
