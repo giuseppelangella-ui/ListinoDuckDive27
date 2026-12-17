@@ -43,7 +43,7 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 .lead{color:var(--white);max-width:580px;margin:0}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 0;padding:0;list-style:none;max-width:740px}
 .steps li{background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:7px;box-shadow:var(--hard);padding:10px 12px;font-size:13px}
-.steps b{display:block;font-family:var(--display);font-weight:400;font-size:26px;line-height:1;color:var(--purple);margin-bottom:4px}
+.steps b{display:block;font-family:var(--mono);font-weight:400;font-size:24px;line-height:1;color:var(--purple);margin-bottom:4px}
 /* nav */
 nav.jump{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:2px solid var(--ink)}
 nav.jump .wrap{overflow-x:auto;white-space:nowrap;padding-top:10px;padding-bottom:10px}
@@ -68,14 +68,14 @@ section{scroll-margin-top:64px}
 .bcard:hover .bi img{transform:translateY(-3px)}
 .bi .q{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--cream);font:12px var(--mono);padding:2px 7px;border-radius:999px;white-space:nowrap;border:2px solid var(--cream)}
 .bi .lb{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:2;background:var(--sun);color:var(--ink);font:10px var(--mono);text-transform:uppercase;padding:2px 6px;border-radius:7px;border:1.5px solid var(--ink);white-space:nowrap}
-.tag{position:absolute;left:12px;top:12px;background:var(--pink);color:var(--ink);font-family:var(--display);font-size:20px;line-height:1;padding:6px 10px;border-radius:7px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.tag{position:absolute;left:12px;top:12px;background:var(--pink);color:var(--ink);font-family:var(--mono);font-size:19px;letter-spacing:-.02em;line-height:1;padding:6px 10px;border-radius:7px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
 .bcard .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .bcard h3{margin:0;font-family:var(--display);text-transform:uppercase;font-size:26px;line-height:1}
 .who{font-family:var(--serif);font-size:17px;color:var(--sun);margin:0}
 .what{font-size:13px;color:#d9d0c7;margin:0;flex:1}
 .bprice{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
 .bprice s{color:#a29a94;font-size:13px}
-.bprice b{font-family:var(--display);font-weight:400;font-size:32px;color:var(--cream)}
+.bprice b{font-family:var(--mono);font-weight:400;font-size:30px;letter-spacing:-.03em;color:var(--cream);font-variant-numeric:tabular-nums}
 .bprice span{font-size:12px;color:#a29a94}
 .save{font-size:12px;color:var(--sun)}
 /* products */
@@ -142,7 +142,7 @@ footer a{color:var(--sun)}
 .bar.show{transform:none}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
 .bar .sum{font-size:13px;color:#d9d0c7}
-.bar .sum b{display:block;font-family:var(--display);font-weight:400;font-size:26px;color:var(--cream);line-height:1.1;text-transform:uppercase}
+.bar .sum b{display:block;font-family:var(--display);font-weight:400;font-size:24px;color:var(--cream);line-height:1.1;text-transform:uppercase}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:7px;padding:0 20px;min-height:52px;font:20px var(--display);text-transform:uppercase;cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 var(--purple);transition:transform .15s ease-out,box-shadow .15s ease-out}
 .cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--purple)}
 .cta:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--purple);background:var(--sun-press)}
@@ -181,7 +181,8 @@ dialog::backdrop{background:rgba(40,40,40,.55)}
 .rm{border:0;background:none;color:var(--purple-press);font:12px var(--mono);cursor:pointer;padding:4px 0;text-decoration:underline}
 .tot{display:flex;justify-content:space-between;font-size:14px;margin:4px 0}
 .tot b{font-weight:400}
-.tot.big{font-family:var(--display);text-transform:uppercase;font-size:28px;margin-top:10px;border-top:2px solid var(--ink);padding-top:10px}
+.tot.big{font-family:var(--display);text-transform:uppercase;font-size:28px;margin-top:10px;border-top:2px solid var(--ink);padding-top:10px;align-items:baseline}
+.tot.big b{font-family:var(--mono);font-size:26px;letter-spacing:-.03em;text-transform:none}
 form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 form label{display:flex;flex-direction:column;gap:4px;font-size:12px;text-transform:uppercase;letter-spacing:.02em}
 form label.full{grid-column:1/-1}
