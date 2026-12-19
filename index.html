@@ -101,6 +101,7 @@ section{scroll-margin-top:64px}
 .thumb img.glass{position:absolute;height:44%;width:auto;bottom:8%;left:12%;filter:drop-shadow(0 6px 8px rgba(40,40,40,.25))}
 .thumb.kg img.glass{left:8%}
 .serve{margin:0;font-family:var(--serif);font-size:15px;line-height:1.3;color:var(--purple-press)}
+.dc{margin:6px 0 0;font-size:12px;color:var(--mute);line-height:1.4}.dc b{color:var(--ink);font-weight:700;white-space:nowrap}
 .thumb img.photo{width:100%;height:100%;object-fit:contain}
 .new.pre{background:var(--ink);color:var(--sun);border-color:var(--ink)}
 .prenote{margin:0;font-size:12px;color:var(--purple-press)}
@@ -287,7 +288,7 @@ form input:focus-visible,form textarea:focus-visible,button:focus-visible,a:focu
 </div></header>
 <nav class="jump" aria-label="Sezioni"><div class="wrap" id="nav"></div></nav>
 <main class="wrap" id="main"></main>
-<div class="wrap"><p class="fine">Prezzi Listino 2027 in euro, IVA esclusa (22%), per bottiglia, lattina o fusto. Lo sconto quantità si applica a ogni prodotto in base alla quantità ordinata. Le lattine si ordinano a cartoni da 24, il Line Gin da 6 bottiglie. Il totale è indicativo: <span class="agn">Giuseppe</span> conferma prezzi, disponibilità e consegna quando riceve l'ordine. Pagamenti accettati: carta, bonifico, assegno e contanti (nei limiti di legge). Con il pagamento anticipato hai uno sconto del 2% sul totale merce, bundle compresi. Le birre Duck Dive sono senza glutine. Bevi responsabilmente.</p></div>
+<div class="wrap"><p class="fine">Prezzi Listino 2027 in euro, IVA esclusa (22%), per bottiglia, lattina o fusto. Il costo a dose ti aiuta a fare il drink cost: è il prezzo diviso per le dosi, dal primo all’ultimo scaglione, IVA esclusa. Per i fusti contiamo circa 2 litri persi tra schiuma e spillatura (1,5 litri sui fusti in acciaio da 20 litri), per i cocktail alla spina 1 litro. Lo sconto quantità si applica a ogni prodotto in base alla quantità ordinata. Le lattine si ordinano a cartoni da 24, il Line Gin da 6 bottiglie. Il totale è indicativo: <span class="agn">Giuseppe</span> conferma prezzi, disponibilità e consegna quando riceve l'ordine. Pagamenti accettati: carta, bonifico, assegno e contanti (nei limiti di legge). Con il pagamento anticipato hai uno sconto del 2% sul totale merce, bundle compresi. Le birre Duck Dive sono senza glutine. Bevi responsabilmente.</p></div>
 <footer><div class="wrap foot">
 <img class="heritage" src="img/logo-heritage.svg" alt="Duck Dive, Italian craft boozes, 2019, Taste the Wave" width="120" height="120">
 <div class="fcol fbrand"><span class="foot-tag">Taste the Wave.</span><p>Italian Craft Boozes dal 2019. Gin, birre senza glutine, amari e cocktail alla spina.</p></div>
@@ -375,6 +376,10 @@ function vis(v,name,newb,gl){
   return inner+(newb===2?'<span class="new pre">Preordine</span>':newb?'<span class="new">Novità 2027</span>':'');
 }
 function bg(v){var k=v.split(':');return k[0]==='ph'?' style="background:'+k[2]+'"':k[0]==='pack'?' style="background:'+k[2]+'"':k[0]==='keg'?' style="background:'+k[3]+'"':''}
+var DC={gin:[700,40,'4 cl'],ginmag:[4500,40,'4 cl'],nazare:[700,40,'4 cl'],whisky:[700,40,'4 cl'],amaro:[700,40,'4 cl'],'1qualunque':[700,40,'4 cl'],line:[1000,40,'4 cl'],bitter:[700,30,'3 cl'],bitter1l:[1000,30,'3 cl'],vermouth:[750,30,'3 cl'],
+kapa24:[22000,400,'birra media 0,4 L'],kpils24:[22000,400,'birra media 0,4 L'],kstout24:[22000,400,'birra media 0,4 L'],kapa20:[18500,400,'birra media 0,4 L'],kpils20:[18500,400,'birra media 0,4 L'],kstout20:[18500,400,'birra media 0,4 L'],
+ducktonic:[19000,200,'drink da 20 cl'],linetonic:[19000,200,'drink da 20 cl']};
+function dcHtml(p){var d=DC[p.id];if(!d)return '';var n=d[0]/d[1],a=p.p[0]/n,b=p.p[3]/n;return '<p class="dc">Costo a '+(d[2].indexOf('birra')===0||d[2].indexOf('drink')===0?'':'dose da ')+d[2]+': <b>'+eur(a)+'</b> → <b>'+eur(b)+'</b></p>'}
 var nav='<a class="promo" href="#promo">Promo e bundle</a>';
 var h='<section id="promo"><h2 class="sec-h">Promo e bundle 2027</h2><p class="sec-p">Pacchetti pronti per tipo di locale, con lo sconto già applicato.</p><div class="bgrid">';
 D.bundles.forEach(function(b){
@@ -390,7 +395,7 @@ D.sections.forEach(function(s,i){
   h+='<section id="s'+i+'"><h2 class="sec-h">'+esc(s[0])+'</h2><p class="sec-p">Tocca un riquadro per scegliere la quantità, o usa − e +. Prezzo per '+f[0]+(f[4]>1?' · si ordina a multipli di '+f[3]:'')+'.</p><div class="pgrid">';
   D.products.filter(function(p){return p.fam===s[1]}).forEach(function(p){
     var t=f[2];
-    h+='<article class="card" id="c_'+p.id+'"><div class="thumb'+(p.vis.indexOf('pack')===0?' pk':p.vis.indexOf('keg')===0?' pk kg':'')+'"'+bg(p.vis)+'>'+vis(p.vis,p.name,p.pre?2:p.new,p.gl)+'</div><div class="cb"><h3>'+esc(p.name)+'</h3><p class="fmt">'+esc(p.fmt)+'</p>'+(p.serve?'<p class="serve">'+esc(p.serve)+'</p>':'')+(p.pre?'<p class="prenote">Novità 2027 in preordine: lo ordini ora, arriva appena disponibile.</p>':'')+
+    h+='<article class="card" id="c_'+p.id+'"><div class="thumb'+(p.vis.indexOf('pack')===0?' pk':p.vis.indexOf('keg')===0?' pk kg':'')+'"'+bg(p.vis)+'>'+vis(p.vis,p.name,p.pre?2:p.new,p.gl)+'</div><div class="cb"><h3>'+esc(p.name)+'</h3><p class="fmt">'+esc(p.fmt)+'</p>'+(p.serve?'<p class="serve">'+esc(p.serve)+'</p>':'')+dcHtml(p)+(p.pre?'<p class="prenote">Novità 2027 in preordine: lo ordini ora, arriva appena disponibile.</p>':'')+
     '<div class="tiers" id="t_'+p.id+'">'+p.p.map(function(v,k){return '<button type="button" data-tier="'+p.id+'" data-q="'+t[k]+'" aria-label="'+esc(p.name)+': ordina '+t[k]+' a '+eur(v)+' cad."><span>da '+t[k]+'</span><b><i class="e">€ </i>'+num(v)+'</b></button>'}).join('')+'</div>'+
     '<div class="row" data-ctl="'+p.id+'"></div></div></article>';
   });
